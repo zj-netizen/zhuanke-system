@@ -1,0 +1,62 @@
+package com.service.impl;
+
+import com.baomidou.mybatisplus.mapper.EntityWrapper;
+import com.baomidou.mybatisplus.mapper.Wrapper;
+import com.baomidou.mybatisplus.plugins.Page;
+import com.baomidou.mybatisplus.service.impl.ServiceImpl;
+import com.dao.ZuoyechengjiDao;
+import com.entity.ZuoyechengjiEntity;
+import com.entity.view.ZuoyechengjiView;
+import com.entity.vo.ZuoyechengjiVO;
+import com.service.ZuoyechengjiService;
+import com.utils.PageUtils;
+import com.utils.Query;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+
+@Service("zuoyechengjiService")
+public class ZuoyechengjiServiceImpl extends ServiceImpl<ZuoyechengjiDao, ZuoyechengjiEntity> implements ZuoyechengjiService {
+
+
+    @Override
+    public PageUtils queryPage(Map<String, Object> params) {
+        Page<ZuoyechengjiEntity> page = this.selectPage(
+                new Query<ZuoyechengjiEntity>(params).getPage(),
+                new EntityWrapper<ZuoyechengjiEntity>()
+        );
+        return new PageUtils(page);
+    }
+
+    @Override
+    public PageUtils queryPage(Map<String, Object> params, Wrapper<ZuoyechengjiEntity> wrapper) {
+        Page<ZuoyechengjiView> page = new Query<ZuoyechengjiView>(params).getPage();
+        page.setRecords(baseMapper.selectListView(page, wrapper));
+        PageUtils pageUtil = new PageUtils(page);
+        return pageUtil;
+    }
+
+
+    @Override
+    public List<ZuoyechengjiVO> selectListVO(Wrapper<ZuoyechengjiEntity> wrapper) {
+        return baseMapper.selectListVO(wrapper);
+    }
+
+    @Override
+    public ZuoyechengjiVO selectVO(Wrapper<ZuoyechengjiEntity> wrapper) {
+        return baseMapper.selectVO(wrapper);
+    }
+
+    @Override
+    public List<ZuoyechengjiView> selectListView(Wrapper<ZuoyechengjiEntity> wrapper) {
+        return baseMapper.selectListView(wrapper);
+    }
+
+    @Override
+    public ZuoyechengjiView selectView(Wrapper<ZuoyechengjiEntity> wrapper) {
+        return baseMapper.selectView(wrapper);
+    }
+
+
+}
